@@ -1,0 +1,425 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="100%" 
+  viewBox="0 0 600 500"
+  style="background:#0d1117; overflow:hidden"
+>
+  <!-- PARTE IDENTICA AL TRACKING - SCENA INIZIALE -->
+  <g id="scene">
+    <!-- ANIMAZIONI CAMERA/SCENA -->
+    <!-- 1. Dopo che il PDF risale, la scena si sposta a destra per seguire il PDF verso la persona -->
+    <animateTransform attributeName="transform" type="translate"
+      begin="14.3s" dur="1.4s" values="0 0; 360 0" fill="freeze" />
+    <!-- 2. Dopo che la seconda mail parte dalla persona, la scena torna al centro per seguirla al server -->
+    <animateTransform attributeName="transform" type="translate"
+      begin="17.7s" dur="1.4s" values="360 0; 0 0" fill="freeze" />
+    
+    <!-- Icona 1 (utente) -->
+    <g id="q1">
+      <g transform="scale(3.5) translate(-8 -8)">
+        <path
+          d="M8 7C9.65685 7 11 5.65685 11 4C11 2.34315 9.65685 1 8 1C6.34315 1 5 2.34315 5 4C5 5.65685 6.34315 7 8 7Z"
+          fill="#d1d5db"
+        />
+        <path
+          d="M14 12C14 10.3431 12.6569 9 11 9H5C3.34315 9 2 10.3431 2 12V15H14V12Z"
+          fill="#d1d5db"
+        />
+      </g>
+      <animateMotion begin="0s" dur="0.7s" fill="freeze" path="M 300 200 L 300 200" />
+      <animateMotion begin="0.7s" dur="1.4s" fill="freeze" path="M 300 200 Q 120 360 -60 200" />
+    </g>
+
+    <!-- Icona 2 (busta/mail) -->
+    <g id="q2" transform="translate(300 150)" opacity="0">
+      <g transform="scale(2.333) translate(-12 -12)">
+        <path
+          d="M4 7.00005L10.2 11.65C11.2667 12.45 12.7333 12.45 13.8 11.65L20 7"
+          stroke="#d1d5db"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+        />
+        <rect
+          x="3" y="5" width="18" height="14" rx="2"
+          stroke="#d1d5db"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </g>
+      <animate attributeName="opacity" begin="0.5s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <animateTransform attributeName="transform" type="translate"
+        begin="2.3s" dur="0.5s" values="300 150; 300 180" fill="freeze" additive="replace" />
+      <animateTransform attributeName="transform" type="scale"
+        begin="2.3s" dur="0.5s" values="1; 0" fill="freeze" additive="sum" />
+      <animate attributeName="opacity" begin="2.3s" dur="0.5s" from="1" to="0" fill="freeze" />
+    </g>
+
+    <!-- Icona 3 (server/lista) -->
+    <g id="q3">
+      <g transform="scale(2.333) translate(-12 -12)">
+        <path
+          d="M18 7H18.01M15 7H15.01M18 17H18.01M15 17H15.01M6 10H18C18.9319 10 
+          19.3978 10 19.7654 9.84776C20.2554 9.64477 20.6448 9.25542 20.8478 
+          8.76537C21 8.39782 21 7.93188 21 7C21 6.06812 21 5.60218 20.8478 
+          5.23463C20.6448 4.74458 20.2554 4.35523 19.7654 4.15224C19.3978 4 
+          18.9319 4 18 4H6C5.06812 4 4.60218 4 4.23463 4.15224C3.74458 4.35523 
+          3.35523 4.7446 3.15224 5.23463C3 5.60218 3 6.06812 3 
+          7C3 7.93188 3 8.39782 3.15224 8.76537C3.35523 9.25542 3.74458 9.64477 
+          4.23463 9.84776C4.60218 10 5.06812 10 6 10ZM6 
+          20H18C18.9319 20 19.3978 20 19.7654 19.8478C20.2554 19.6448 20.6448 
+          19.2554 20.8478 18.7654C21 18.3978 21 17.9319 21 17C21 16.0681 21 
+          15.6022 20.8478 15.2346C20.6448 14.7446 20.2554 14.3552 19.7654 
+          14.1522C19.3978 14 18.9319 14 18 14H6C5.06812 14 4.60218 14 4.23463 
+          14.1522C3.74458 14.3552 3.35523 14.7446 3.15224 15.2346C3 15.6022 
+          3 16.0681 3 17C3 17.9319 3 18.3978 3.15224 18.7654C3.35523 19.2554 
+          3.74458 19.6448 4.23463 19.8478C4.60218 20 5.06812 20 6 20Z"
+          stroke="#d1d5db"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+        />
+      </g>
+      <animateMotion begin="0s" dur="0.7s" fill="freeze" path="M 660 200 L 660 200" />
+      <animateMotion begin="0.7s" dur="1.4s" fill="freeze" path="M 660 200 Q 480 360 300 200" />
+    </g>
+
+    <!-- Ingranaggio -->
+    <g id="gear" transform="translate(300 120)" opacity="0">
+      <g transform="scale(2) translate(-12 -12)">
+        <path
+          fill="#d1d5db"
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M9.99996 2C9.44768 2 8.99996 2.44772 8.99996 3V4.58178C8.30471 4.86318 7.65844 5.23923 7.07704 5.69365L5.70573 4.90193C5.47605 4.76932 5.20309 4.73338 4.94691 4.80202C4.69073 4.87067 4.47232 5.03827 4.33971 5.26795L2.33971 8.73205C2.06357 9.21034 2.22744 9.82193 2.70573 10.0981L4.07654 10.8895C4.02603 11.2528 3.99997 11.6236 3.99997 12C3.99997 12.3764 4.02603 12.7471 4.07654 13.1105L2.70574 13.9019C2.47605 14.0345 2.30846 14.2529 2.23981 14.5091C2.17117 14.7653 2.2071 15.0382 2.33971 15.2679L4.33971 18.732C4.47232 18.9617 4.69074 19.1293 4.94692 19.198C5.2031 19.2666 5.47605 19.2307 5.70574 19.0981L7.07706 18.3063C7.65846 18.7607 8.30472 19.1368 8.99996 19.4182V21C8.99996 21.5523 9.44768 22 9.99996 22H14C14.5522 22 15 21.5523 15 21V19.4182C15.6952 19.1368 16.3415 18.7607 16.9229 18.3063L18.2942 19.0981C18.5239 19.2307 18.7968 19.2666 19.053 19.198C19.3092 19.1293 19.5276 18.9617 19.6602 18.7321L21.6602 15.268C21.7928 15.0383 21.8288 14.7653 21.7601 14.5091C21.6915 14.253 21.5239 14.0345 21.2942 13.9019L19.9234 13.1105C19.9739 12.7472 20 12.3764 20 12C20 11.6236 19.9739 11.2528 19.9234 10.8895L21.2942 10.0981C21.7725 9.82191 21.9364 9.21032 21.6602 8.73203L19.6602 5.26793C19.5276 5.03824 19.3092 4.87065 19.053 4.802C18.7968 4.73336 18.5239 4.76929 18.2942 4.9019L16.9229 5.69364C16.3415 5.23922 15.6952 4.86318 15 4.58178V3C15 2.44772 14.5522 2 14 2H9.99996Z M12 8C9.79084 8 7.99998 9.79086 7.99998 12C7.99998 14.2091 9.79084 16 12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8ZM12 10C10.8954 10 9.99998 10.8954 9.99998 12C9.99998 13.1046 10.8954 14 12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10Z"
+        />
+      </g>
+      <animate attributeName="opacity" begin="2.8s" dur="0.4s" from="0" to="1" fill="freeze"/>
+      <animateTransform attributeName="transform" type="rotate"
+        begin="2.8s" dur="2s"
+        from="0 0 0" to="360 0 0"
+        repeatCount="indefinite"
+        additive="sum"/>
+      <animate attributeName="opacity" begin="4.8s" dur="0.5s" from="1" to="0" fill="freeze"/>
+    </g>
+
+    <!-- ICONA LISTA CODICI -->
+    <g id="q4" transform="translate(300 230) scale(0)" opacity="0">
+      <g transform="scale(0.75) translate(-48 -48)">
+        <!-- Rettangolo contenitore -->
+        <rect x="8" y="12" width="80" height="72" rx="6" ry="6"
+              fill="none" stroke="#d1d5db" stroke-width="3" 
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Riga 1 -->
+        <circle cx="20" cy="36" r="3" fill="#d1d5db"/>
+        <text x="32" y="40" font-size="18" font-family="monospace" 
+              fill="#d1d5db">
+          ABCD
+        </text>
+        <!-- Riga 2 -->
+        <circle cx="20" cy="60" r="3" fill="#d1d5db"/>
+        <text x="32" y="64" font-size="18" font-family="monospace" 
+              fill="#d1d5db">
+          1234
+        </text>
+      </g>
+      <animate attributeName="opacity" begin="5.3s" dur="0.1s" from="0" to="1" fill="freeze" />
+      <animateTransform attributeName="transform" type="translate"
+        begin="5.3s" dur="0.5s" values="300 230; 300 260" fill="freeze" additive="replace" />
+      <animateTransform attributeName="transform" type="scale"
+        begin="5.3s" dur="0.5s" values="0; 1" fill="freeze" additive="sum" />
+      <!-- Scende in basso e esce dallo schermo -->
+      <animateTransform attributeName="transform" type="translate"
+        begin="6s" dur="1s" values="300 260; 300 550" fill="freeze" additive="replace" />
+    </g>
+
+        <!-- DOCUMENTO PDF CHE RISALE -->
+        <g id="pdf-file" transform="translate(300 550)" opacity="0">
+      <!-- Icona documento/file con angolo piegato -->
+      <g transform="scale(3 2.4) translate(-12 -12)">
+        <!-- Corpo del file, più squadrato -->
+        <path d="M5 2h9l5 5v18H5V2z" 
+          fill="none" stroke="#d1d5db" stroke-width="0.8" stroke-linejoin="miter"/>
+        <!-- Angolo piegato -->
+        <path d="M14 2v5h5" fill="none" stroke="#d1d5db" stroke-width="0.8" stroke-linejoin="round"/>
+        <!-- Testo interno: ABCD in alto -->
+        <text x="11" y="11" font-size="4" font-family="monospace" 
+          fill="#d1d5db" text-anchor="middle" font-weight="600">ABCD</text>
+        <!-- Testo interno: 1234 in basso -->
+        <text x="11" y="17" font-size="4" font-family="monospace" 
+          fill="#d1d5db" text-anchor="middle" font-weight="600">1234</text>
+        <!-- Righe decorative per simboleggiare contenuto -->
+        <line x1="6" y1="13" x2="17" y2="13" stroke="#ffffffff" stroke-width="0.6" opacity="0.7"/>
+        <line x1="6" y1="19" x2="17" y2="19" stroke="#ffffffff" stroke-width="0.6" opacity="0.7"/>
+        <line x1="6" y1="21" x2="14" y2="21" stroke="#ffffffff" stroke-width="0.6" opacity="0.7"/>
+      </g>
+      <!-- Etichetta documento.pdf sotto il file -->
+      <text x="0" y="43" font-size="10" font-family="Inter, sans-serif" 
+        fill="#d1d5db" text-anchor="middle" font-weight="500">documento.pdf</text>
+      <!-- Appare dopo 8 secondi dal q4 (all'13.3s) e risale al server -->
+      <animate attributeName="opacity" begin="13.3s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <animateTransform attributeName="transform" type="translate"
+        begin="13.3s" dur="1s" values="300 550; 300 200" fill="freeze" additive="replace" />
+      <!-- Dal server va verso la persona (percorso inverso curvo) -->
+      <animateMotion begin="14.3s" dur="1.4s" fill="freeze" path="M 0 0 Q -180 160 -360 0" />
+      <!-- Scompare quando arriva alla persona -->
+      <animate attributeName="opacity" begin="15.5s" dur="0.3s" from="1" to="0" fill="freeze" />
+        </g>
+
+    <!-- SECONDA ITERAZIONE: Mail dalla persona al server, poi a richiesta aggiornamenti -->
+    
+    <!-- Mail 2 che parte dalla persona e va al server -->
+    <g id="mail-second" opacity="0">
+      <g transform="scale(2.333) translate(-12 -12)">
+        <path
+          d="M4 7.00005L10.2 11.65C11.2667 12.45 12.7333 12.45 13.8 11.65L20 7"
+          stroke="#d1d5db"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+        />
+        <rect
+          x="3" y="5" width="18" height="14" rx="2"
+          stroke="#d1d5db"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </g>
+      <!-- Appare alla persona dopo 2s dalla fine del PDF (15.5s + 2.2s = 17.7s) -->\n      <animate attributeName="opacity" begin="17.7s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <!-- Va dalla persona al server - stessa traiettoria verso l'alto della prima mail -->
+      <animateMotion begin="17.7s" dur="1.4s" fill="freeze" path="M -60 200 Q 120 40 300 200" />
+      <!-- Scompare quando entra nel server -->
+      <animate attributeName="opacity" begin="19.1s" dur="0.3s" from="1" to="0" fill="freeze" />
+    </g>
+
+    <!-- Mail 2 che esce dal server e va verso richiesta aggiornamenti (rosso) -->
+    <g id="mail-second-output" opacity="0">
+      <g transform="scale(1.8) translate(-12 -12)">
+        <path
+          d="M4 7.00005L10.2 11.65C11.2667 12.45 12.7333 12.45 13.8 11.65L20 7"
+          stroke="#ff6b6b"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+        />
+        <rect
+          x="3" y="5" width="18" height="14" rx="2"
+          stroke="#ff6b6b"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </g>
+      <!-- Appare quando la mail entra nel server (19.1s) -->
+      <animate attributeName="opacity" begin="19.1s" dur="0.1s" from="0" to="1" fill="freeze" />
+      <!-- Va dal server al box rosso (richiesta aggiornamenti) -->
+      <animateMotion begin="19.1s" dur="0.8s" fill="freeze" path="M 300 200 Q 420 200 520 220" />
+    </g>
+
+    <!-- MAIL CHE ESCE DAL SERVER E VA NEL PRIMO CONTENITORE -->
+    <g id="mail-output" opacity="0">
+      <g transform="scale(1.8) translate(-12 -12)">
+        <path
+          d="M4 7.00005L10.2 11.65C11.2667 12.45 12.7333 12.45 13.8 11.65L20 7"
+          stroke="#82c7ff"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+        />
+        <rect
+          x="3" y="5" width="18" height="14" rx="2"
+          stroke="#82c7ff"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </g>
+      <animate attributeName="opacity" begin="5.3s" dur="0.1s" from="0" to="1" fill="freeze" />
+      <animateMotion begin="5.3s" dur="0.8s" fill="freeze" path="M 300 200 Q 420 150 520 150" />
+    </g>
+
+    <!-- CONTENITORI SULLA DESTRA (3 in verticale) -->
+    
+    <!-- Contenitore 1 (TOP) - BLU -->
+    <g id="container-top" transform="translate(520 150)" opacity="0">
+      <rect x="-19.8" y="-19.8" width="39.6" height="39.6" rx="4" ry="4"
+            fill="none" stroke="#82c7ff" stroke-width="2" 
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="0" y="32" font-size="11" font-family="Inter, sans-serif" 
+            fill="#82c7ff" text-anchor="middle" font-weight="500">
+        Richiesta compilazione
+      </text>
+      <animate attributeName="opacity" begin="5.3s" dur="0.2s" from="0" to="1" fill="freeze" />
+    </g>
+
+    <!-- Contenitore 2 (MIDDLE) - ROSSO -->
+    <g id="container-middle" transform="translate(520 220)" opacity="0">
+      <rect x="-19.8" y="-19.8" width="39.6" height="39.6" rx="4" ry="4"
+            fill="none" stroke="#ff6b6b" stroke-width="2" 
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="0" y="32" font-size="11" font-family="Inter, sans-serif" 
+            fill="#ff6b6b" text-anchor="middle" font-weight="500">
+        Richiesta aggiornamenti
+      </text>
+      <animate attributeName="opacity" begin="5.3s" dur="0.2s" from="0" to="1" fill="freeze" />
+    </g>
+
+    <!-- DATABASE sopra le box (appare solo per la parte della mail rossa) -->
+    <g id="database" transform="translate(520 60)" opacity="0">
+      <!-- Icona cilindro DB -->
+      <g transform="scale(1.5) translate(-12 -12)">
+        <ellipse cx="12" cy="5" rx="9" ry="3" 
+          fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+        <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" 
+          fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+        <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" 
+          fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+      </g>
+      <text x="0" y="30" font-size="10" font-family="Inter, sans-serif" 
+            fill="#d1d5db" text-anchor="middle" font-weight="500">DB</text>
+      <!-- Appare insieme alle box -->
+      <animate attributeName="opacity" begin="5.3s" dur="0.2s" from="0" to="1" fill="freeze" />
+    </g>
+
+    <!-- RIQUADRO XYZ 222 che esce dal DB -->
+    <g id="data-xyz" opacity="0">
+      <g transform="scale(0.6) translate(-48 -48)">
+        <!-- Rettangolo contenitore -->
+        <rect x="8" y="12" width="80" height="72" rx="6" ry="6"
+              fill="none" stroke="#d1d5db" stroke-width="3" 
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Riga 1 -->
+        <circle cx="20" cy="36" r="3" fill="#d1d5db"/>
+        <text x="32" y="40" font-size="18" font-family="monospace" 
+              fill="#d1d5db">
+          XYZ
+        </text>
+        <!-- Riga 2 -->
+        <circle cx="20" cy="60" r="3" fill="#d1d5db"/>
+        <text x="32" y="64" font-size="18" font-family="monospace" 
+              fill="#d1d5db">
+          222
+        </text>
+      </g>
+      <!-- Appare dopo pausa di 1s dalla mail nella box rossa (19.9s + 1.4s = 21.3s) -->
+      <animate attributeName="opacity" begin="21.3s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <!-- Va dal DB al server, partendo da (520,60) verso il server a (300,200) -->
+      <animateMotion begin="21.3s" dur="1s" fill="freeze" path="M 520 60 Q 420 100 300 200" />
+      <!-- Scompare quando entra nel server -->
+      <animate attributeName="opacity" begin="22.3s" dur="0.2s" from="1" to="0" fill="freeze" />
+    </g>
+
+    <!-- MAIL che esce dal server e torna al mittente (dopo XYZ) -->
+    <g id="mail-xyz-return" transform="translate(300 200)" opacity="0">
+      <g transform="scale(2.333) translate(-12 -12)">
+        <path
+          d="M4 7.00005L10.2 11.65C11.2667 12.45 12.7333 12.45 13.8 11.65L20 7"
+          stroke="#ff6b6b"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+        />
+        <rect
+          x="3" y="5" width="18" height="14" rx="2"
+          stroke="#ff6b6b"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </g>
+      <!-- Appare quando il riquadro entra nel server (22.3s + 0.2s pausa) -->
+      <animate attributeName="opacity" begin="22.5s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <!-- Va dal server verso la persona (stessa curva del PDF) -->
+      <animateMotion begin="22.5s" dur="1.4s" fill="freeze" path="M 0 0 Q -180 -160 -360 0" />
+      <!-- Scompare quando arriva alla persona -->
+      <animate attributeName="opacity" begin="23.7s" dur="0.3s" from="1" to="0" fill="freeze" />
+    </g>
+
+    <!-- Movimento camera per seguire la mail XYZ verso la persona -->
+    <animateTransform xlink:href="#scene" attributeName="transform" type="translate"
+      begin="22.5s" dur="1.4s" values="0 0; 360 0" fill="freeze" />
+
+    <!-- QUARTA ITERAZIONE: Terza mail dalla persona al server, poi al box verde -->
+    
+    <!-- Mail 3 che parte dalla persona e va al server -->
+    <g id="mail-third" opacity="0">
+      <g transform="scale(2.333) translate(-12 -12)">
+        <path
+          d="M4 7.00005L10.2 11.65C11.2667 12.45 12.7333 12.45 13.8 11.65L20 7"
+          stroke="#d1d5db"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+        />
+        <rect
+          x="3" y="5" width="18" height="14" rx="2"
+          stroke="#d1d5db"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </g>
+      <!-- Appare alla persona dopo 1s dalla fine del ritorno mail XYZ (23.7s + 1.2s = 24.9s) -->
+      <animate attributeName="opacity" begin="24.9s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <!-- Va dalla persona al server - stessa traiettoria verso l'alto -->
+      <animateMotion begin="24.9s" dur="1.4s" fill="freeze" path="M -60 200 Q 120 40 300 200" />
+      <!-- Scompare quando entra nel server -->
+      <animate attributeName="opacity" begin="26.3s" dur="0.3s" from="1" to="0" fill="freeze" />
+    </g>
+
+    <!-- Movimento camera: torna al centro per seguire la terza mail al server -->
+    <animateTransform xlink:href="#scene" attributeName="transform" type="translate"
+      begin="24.9s" dur="1.4s" values="360 0; 0 0" fill="freeze" />
+    <!-- Movimento camera: torna a sinistra per portare la persona al centro dopo loop -->
+    <animateTransform xlink:href="#scene" attributeName="transform" type="translate"
+      begin="27.1s" dur="0.5s" values="0 0; 360 0" fill="freeze" />
+
+    <!-- Mail 3 che esce dal server e va verso altro (verde) -->
+    <g id="mail-third-output" opacity="0">
+      <g transform="scale(1.8) translate(-12 -12)">
+        <path
+          d="M4 7.00005L10.2 11.65C11.2667 12.45 12.7333 12.45 13.8 11.65L20 7"
+          stroke="#51cf66"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+        />
+        <rect
+          x="3" y="5" width="18" height="14" rx="2"
+          stroke="#51cf66"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </g>
+      <!-- Appare quando la mail entra nel server (26.3s) -->
+      <animate attributeName="opacity" begin="26.3s" dur="0.1s" from="0" to="1" fill="freeze" />
+      <!-- Va dal server al box verde (altro) -->
+      <animateMotion begin="26.3s" dur="0.8s" fill="freeze" path="M 300 200 Q 420 250 520 290" />
+    </g>
+
+    <!-- Contenitore 3 (BOTTOM) - VERDE -->
+    <g id="container-bottom" transform="translate(520 290)" opacity="0">
+      <rect x="-19.8" y="-19.8" width="39.6" height="39.6" rx="4" ry="4"
+            fill="none" stroke="#51cf66" stroke-width="2" 
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="0" y="32" font-size="11" font-family="Inter, sans-serif" 
+            fill="#51cf66" text-anchor="middle" font-weight="500">
+        Altro
+      </text>
+      <animate attributeName="opacity" begin="5.3s" dur="0.2s" from="0" to="1" fill="freeze" />
+    </g>
+  </g>
+
+</svg>

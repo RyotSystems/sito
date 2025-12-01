@@ -1,0 +1,523 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="100%" 
+  viewBox="0 0 600 500"
+  style="background:#0d1117;overflow:hidden"
+>
+  <g id="scene">
+
+    <!-- DATABASE in alto a destra -->
+    <g id="database" transform="translate(500 80)">
+      <!-- Icona cilindro DB -->
+      <g transform="scale(1.5) translate(-12 -12)">
+        <ellipse cx="12" cy="5" rx="9" ry="3" 
+          fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+        <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" 
+          fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+        <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" 
+          fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+      </g>
+      <text x="0" y="30" font-size="10" font-family="Inter, sans-serif" 
+            fill="#d1d5db" text-anchor="middle" font-weight="500">DB</text>
+    </g>
+    
+    <!-- DOCUMENTO MODULO AL CENTRO (inizialmente vuoto, solo riquadri) - 160% -->
+    <g id="modulo-file" transform="translate(300 250) scale(1.6)">
+      <!-- Icona documento/file con angolo piegato -->
+      <g transform="scale(3 2.4) translate(-12 -12)">
+        <!-- Corpo del file, più squadrato -->
+        <path d="M5 2h9l5 5v18H5V2z" 
+          fill="none" stroke="#d1d5db" stroke-width="0.8" stroke-linejoin="miter"/>
+        <!-- Angolo piegato -->
+        <path d="M14 2v5h5" fill="none" stroke="#d1d5db" stroke-width="0.8" stroke-linejoin="round"/>
+        
+        <!-- RIQUADRI MODULO (vuoti inizialmente) -->
+        <!-- Riquadro grande in alto (tipo campo nome) -->
+        <rect x="6" y="8" width="12" height="3" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        
+        <!-- Due riquadri affiancati (tipo data e codice) -->
+        <rect x="6" y="12" width="5" height="2.5" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <rect x="12" y="12" width="6" height="2.5" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        
+        <!-- Riquadro medio (tipo indirizzo) -->
+        <rect x="6" y="16" width="12" height="2.5" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        
+        <!-- Tre riquadri piccoli in basso (tipo checkbox/opzioni) -->
+        <rect x="6" y="20" width="3" height="2" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <rect x="10" y="20" width="3" height="2" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <rect x="14" y="20" width="4" height="2" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+      </g>
+      <!-- Etichetta modulo.pdf sotto il file -->
+      <text x="0" y="43" font-size="10" font-family="Inter, sans-serif" 
+        fill="#d1d5db" text-anchor="middle" font-weight="500">modulo.pdf</text>
+      <!-- Traslazione: sale verso l'alto -->
+      <animateTransform attributeName="transform" type="translate"
+        begin="4s" dur="1.5s" values="300 250; 300 -100" fill="freeze" additive="replace" />
+      <!-- Scala: rimpicciolimento graduale da 160% a 100% -->
+      <animateTransform attributeName="transform" type="scale"
+        begin="4s" dur="1.5s" values="1.6; 1" fill="freeze" additive="sum" />
+    </g>
+
+    <!-- TESTO DATI CHE APPARE SUL MODULO (inizialmente nascosto) - 160% -->
+    <g id="modulo-data" transform="translate(300 250) scale(1.6)" opacity="0">
+      <g transform="scale(3 2.4) translate(-12 -12)">
+        <!-- Testo nel riquadro grande (nome) -->
+        <text x="7" y="10.5" font-size="1.8" font-family="monospace" 
+          fill="#d1d5db" font-weight="600">Mario Rossi</text>
+        
+        <!-- Testo nei due riquadri affiancati -->
+        <text x="6.5" y="14" font-size="1.5" font-family="monospace" 
+          fill="#d1d5db" font-weight="600">12/05</text>
+        <text x="12.5" y="14" font-size="1.5" font-family="monospace" 
+          fill="#d1d5db" font-weight="600">AB123</text>
+        
+        <!-- Testo nel riquadro medio (indirizzo) -->
+        <text x="7" y="17.8" font-size="1.5" font-family="monospace" 
+          fill="#d1d5db" font-weight="600">Via Roma 42</text>
+        
+        <!-- Simboli nei riquadri piccoli (checkbox) -->
+        <text x="7" y="21.5" font-size="1.8" font-family="monospace" 
+          fill="#82c7ff" font-weight="600">✓</text>
+        <text x="11" y="21.5" font-size="1.8" font-family="monospace" 
+          fill="#d1d5db" font-weight="600">-</text>
+        <text x="15.5" y="21.5" font-size="1.8" font-family="monospace" 
+          fill="#82c7ff" font-weight="600">✓</text>
+      </g>
+    </g>
+
+    <!-- Traslazione e scala per modulo-data -->
+    <animateTransform xlink:href="#modulo-data" attributeName="transform" type="translate"
+      begin="4s" dur="1.5s" values="300 250; 300 -100" fill="freeze" additive="replace" />
+    <animateTransform xlink:href="#modulo-data" attributeName="transform" type="scale"
+      begin="4s" dur="1.5s" values="1.6; 1" fill="freeze" additive="sum" />
+
+    <!-- ICONA LISTA CODICI (q4) che entra dal DB -->
+    <g id="q4" transform="translate(500 80) scale(1)" opacity="0">
+      <g transform="scale(0.75) translate(-48 -48)">
+        <!-- Rettangolo contenitore -->
+        <rect x="8" y="12" width="80" height="72" rx="6" ry="6"
+              fill="none" stroke="#d1d5db" stroke-width="3" 
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Riga 1 -->
+        <circle cx="20" cy="28" r="3" fill="#d1d5db"/>
+        <text x="32" y="32" font-size="14" font-family="monospace" 
+              fill="#d1d5db">Mario</text>
+        <!-- Riga 2 -->
+        <circle cx="20" cy="44" r="3" fill="#d1d5db"/>
+        <text x="32" y="48" font-size="14" font-family="monospace" 
+              fill="#d1d5db">12/05</text>
+        <!-- Riga 3 -->
+        <circle cx="20" cy="60" r="3" fill="#d1d5db"/>
+        <text x="32" y="64" font-size="14" font-family="monospace" 
+              fill="#d1d5db">Roma</text>
+      </g>
+      <!-- Appare dopo 1s -->
+      <animate attributeName="opacity" begin="1s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <!-- Scende dal DB verso il modulo al centro (curva) -->
+      <animateMotion begin="1s" dur="1.5s" fill="freeze" 
+        path="M 0 0 Q -100 100 -200 170" 
+        calcMode="spline" keySplines="0.4 0 0.2 1" />
+      <!-- Si ingrandisce mentre scende (da 100% a 160%) -->
+      <animateTransform attributeName="transform" type="scale"
+        begin="1s" dur="1.5s" values="1; 1.6" fill="freeze" additive="sum" 
+        calcMode="spline" keySplines="0.4 0 0.2 1" />
+      <!-- Si comprime mentre si fonde nel modulo -->
+      <animateTransform attributeName="transform" type="scale"
+        begin="2.5s" dur="0.3s" values="1.6; 0" fill="freeze" additive="sum" />
+      <!-- Scompare dopo la collisione -->
+      <animate attributeName="opacity" begin="2.8s" dur="0.1s" from="1" to="0" fill="freeze" />
+    </g>
+
+    <!-- Animazione dei dati che appaiono sul modulo dopo la collisione -->
+    <animate xlink:href="#modulo-data" attributeName="opacity" 
+      begin="2.8s" dur="0.3s" from="0" to="1" fill="freeze" />
+
+    <!-- Effetto "flash" sul modulo durante la collisione - 160% -->
+    <g id="flash-effect" transform="translate(300 250) scale(1.6)" opacity="0">
+      <circle cx="0" cy="0" r="60" fill="none" stroke="#82c7ff" stroke-width="3"/>
+      <animate attributeName="opacity" begin="2.5s" dur="0.15s" from="0" to="0.8" fill="freeze" />
+      <animate attributeName="opacity" begin="2.65s" dur="0.3s" from="0.8" to="0" fill="freeze" />
+      <animateTransform attributeName="transform" type="scale"
+        begin="2.5s" dur="0.45s" values="0.8; 2.4" fill="freeze" additive="sum" />
+    </g>
+
+    <!-- ==================== SECONDO: PDF ==================== -->
+    
+    <!-- DOCUMENTO PDF AL CENTRO (appare dopo che il modulo esce) - 160% -->
+    <g id="pdf-file" transform="translate(300 550) scale(1.6)" opacity="0">
+      <!-- Icona documento/file con angolo piegato -->
+      <g transform="scale(3 2.4) translate(-12 -12)">
+        <!-- Corpo del file, più squadrato -->
+        <path d="M5 2h9l5 5v18H5V2z" 
+          fill="none" stroke="#d1d5db" stroke-width="0.8" stroke-linejoin="miter"/>
+        <!-- Angolo piegato -->
+        <path d="M14 2v5h5" fill="none" stroke="#d1d5db" stroke-width="0.8" stroke-linejoin="round"/>
+        <!-- Righe decorative per simboleggiare contenuto vuoto -->
+        <line x1="6" y1="13" x2="17" y2="13" stroke="#ffffffff" stroke-width="0.6" opacity="0.7"/>
+        <line x1="6" y1="19" x2="17" y2="19" stroke="#ffffffff" stroke-width="0.6" opacity="0.7"/>
+        <line x1="6" y1="21" x2="14" y2="21" stroke="#ffffffff" stroke-width="0.6" opacity="0.7"/>
+      </g>
+      <!-- Etichetta documento.pdf sotto il file -->
+      <text x="0" y="43" font-size="10" font-family="Inter, sans-serif" 
+        fill="#d1d5db" text-anchor="middle" font-weight="500">documento.pdf</text>
+      <!-- Appare dal basso dopo che il primo modulo esce (5.5s) -->
+      <animate attributeName="opacity" begin="5.5s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <!-- Sale dal basso al centro mantenendo scala 160% -->
+      <animateTransform attributeName="transform" type="translate"
+        begin="5.5s" dur="1s" values="300 550; 300 250" fill="freeze" additive="replace" />
+      <!-- Scala rimane 160% durante la salita iniziale -->
+      <animateTransform attributeName="transform" type="scale"
+        begin="5.5s" dur="0.01s" values="1.6; 1.6" fill="freeze" additive="sum" />
+      <!-- Traslazione: sale verso l'alto alla fine (10.8s, dur=1.5s -> finisce a 12.3s) -->
+      <animateTransform attributeName="transform" type="translate"
+        begin="10.8s" dur="1.5s" values="300 250; 300 -100" fill="freeze" additive="replace" />
+      <!-- Scala: rimpicciolimento graduale da 160% a 100% mentre esce -->
+      <animateTransform attributeName="transform" type="scale"
+        begin="10.8s" dur="1.5s" values="1.6; 1" fill="freeze" additive="sum" />
+    </g>
+
+    <!-- TESTO DATI CHE APPARE SUL PDF (inizialmente nascosto) - 160% -->
+    <g id="pdf-data" transform="translate(300 250) scale(1.6)" opacity="0">
+      <g transform="scale(3 2.4) translate(-12 -12)">
+        <!-- Testo interno: ABCD in alto -->
+        <text x="11" y="11" font-size="4" font-family="monospace" 
+          fill="#d1d5db" text-anchor="middle" font-weight="600">ABCD</text>
+        <!-- Testo interno: 1234 in basso -->
+        <text x="11" y="17" font-size="4" font-family="monospace" 
+          fill="#d1d5db" text-anchor="middle" font-weight="600">1234</text>
+      </g>
+    </g>
+
+    <!-- Traslazione e scala per pdf-data -->
+    <!-- Mantieni scala 160% mentre sale dal basso -->
+    <animateTransform xlink:href="#pdf-data" attributeName="transform" type="translate"
+      begin="5.5s" dur="1s" values="300 550; 300 250" fill="freeze" additive="replace" />
+    <animateTransform xlink:href="#pdf-data" attributeName="transform" type="scale"
+      begin="5.5s" dur="0.01s" values="1.6; 1.6" fill="freeze" additive="sum" />
+    <!-- Salita finale con rimpicciolimento -->
+    <animateTransform xlink:href="#pdf-data" attributeName="transform" type="translate"
+      begin="10.8s" dur="1.5s" values="300 250; 300 -100" fill="freeze" additive="replace" />
+    <animateTransform xlink:href="#pdf-data" attributeName="transform" type="scale"
+      begin="10.8s" dur="1.5s" values="1.6; 1" fill="freeze" additive="sum" />
+
+    <!-- ICONA LISTA CODICI per PDF (q4-pdf) che entra dall'alto -->
+    <g id="q4-pdf" transform="translate(300 -100) scale(1)" opacity="0">
+      <g transform="scale(0.75) translate(-48 -48)">
+        <!-- Rettangolo contenitore -->
+        <rect x="8" y="12" width="80" height="72" rx="6" ry="6"
+              fill="none" stroke="#d1d5db" stroke-width="3" 
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Riga 1 -->
+        <circle cx="20" cy="36" r="3" fill="#d1d5db"/>
+        <text x="32" y="40" font-size="18" font-family="monospace" 
+              fill="#d1d5db">
+          ABCD
+        </text>
+        <!-- Riga 2 -->
+        <circle cx="20" cy="60" r="3" fill="#d1d5db"/>
+        <text x="32" y="64" font-size="18" font-family="monospace" 
+              fill="#d1d5db">
+          1234
+        </text>
+      </g>
+      <!-- Appare a 8s -->
+      <animate attributeName="opacity" begin="8s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <!-- Scende dall'alto verso il PDF al centro -->
+      <animateTransform attributeName="transform" type="translate"
+        begin="8s" dur="1.5s" values="300 -100; 300 250" fill="freeze" additive="replace" 
+        calcMode="spline" keySplines="0.4 0 0.2 1" />
+      <!-- Si ingrandisce mentre scende (da 100% a 160%) -->
+      <animateTransform attributeName="transform" type="scale"
+        begin="8s" dur="1.5s" values="1; 1.6" fill="freeze" additive="sum" 
+        calcMode="spline" keySplines="0.4 0 0.2 1" />
+      <!-- Si comprime mentre si fonde nel PDF (9.5s) -->
+      <animateTransform attributeName="transform" type="scale"
+        begin="9.5s" dur="0.3s" values="1.6; 0" fill="freeze" additive="sum" />
+      <!-- Scompare dopo la collisione -->
+      <animate attributeName="opacity" begin="9.8s" dur="0.1s" from="1" to="0" fill="freeze" />
+    </g>
+
+    <!-- Animazione dei dati che appaiono sul PDF dopo la collisione -->
+    <animate xlink:href="#pdf-data" attributeName="opacity" 
+      begin="9.8s" dur="0.3s" from="0" to="1" fill="freeze" />
+
+    <!-- Effetto "flash" sul PDF durante la collisione -->
+    <g id="flash-effect-pdf" transform="translate(300 250) scale(1.6)" opacity="0">
+      <circle cx="0" cy="0" r="60" fill="none" stroke="#82c7ff" stroke-width="3"/>
+      <animate attributeName="opacity" begin="9.5s" dur="0.15s" from="0" to="0.8" fill="freeze" />
+      <animate attributeName="opacity" begin="9.65s" dur="0.3s" from="0.8" to="0" fill="freeze" />
+      <animateTransform attributeName="transform" type="scale"
+        begin="9.5s" dur="0.45s" values="0.8; 2.4" fill="freeze" additive="sum" />
+    </g>
+
+    <!-- ==================== TERZO: FATTURA ==================== -->
+
+    <!-- DOCUMENTO FATTURA AL CENTRO (appare dopo che il PDF esce) - 160% -->
+    <g id="modulo-file-2" transform="translate(300 550) scale(1.6)" opacity="0">
+      <!-- Icona documento/file con angolo piegato -->
+      <g transform="scale(3 2.4) translate(-12 -12)">
+        <!-- Corpo del file, più squadrato -->
+        <path d="M5 2h9l5 5v18H5V2z" 
+          fill="none" stroke="#d1d5db" stroke-width="0.8" stroke-linejoin="miter"/>
+        <!-- Angolo piegato -->
+        <path d="M14 2v5h5" fill="none" stroke="#d1d5db" stroke-width="0.8" stroke-linejoin="round"/>
+        
+        <!-- RIQUADRI MODULO 2 (layout diverso) -->
+        <!-- Due riquadri piccoli in alto affiancati -->
+        <rect x="6" y="8" width="4" height="2.5" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <rect x="11" y="8" width="7" height="2.5" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        
+        <!-- Riquadro grande centrale -->
+        <rect x="6" y="12" width="12" height="4" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        
+        <!-- Quattro riquadri piccoli in griglia -->
+        <rect x="6" y="17" width="5" height="2" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <rect x="12" y="17" width="6" height="2" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <rect x="6" y="20" width="5" height="2" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <rect x="12" y="20" width="6" height="2" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+      </g>
+      <!-- Etichetta fattura.pdf sotto il file -->
+      <text x="0" y="43" font-size="10" font-family="Inter, sans-serif" 
+        fill="#d1d5db" text-anchor="middle" font-weight="500">fattura.pdf</text>
+      <!-- Appare dal basso dopo che il PDF esce (12.3s) -->
+      <animate attributeName="opacity" begin="12.3s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <!-- Sale dal basso al centro mantenendo scala 160% -->
+      <animateTransform attributeName="transform" type="translate"
+        begin="12.3s" dur="1s" values="300 550; 300 250" fill="freeze" additive="replace" />
+      <!-- Scala rimane 160% durante la salita iniziale -->
+      <animateTransform attributeName="transform" type="scale"
+        begin="12.3s" dur="0.01s" values="1.6; 1.6" fill="freeze" additive="sum" />
+      <!-- Traslazione: sale verso l'alto alla fine -->
+      <animateTransform attributeName="transform" type="translate"
+        begin="16.8s" dur="1.5s" values="300 250; 300 -100" fill="freeze" additive="replace" />
+      <!-- Scala: rimpicciolimento graduale da 160% a 100% mentre esce -->
+      <animateTransform attributeName="transform" type="scale"
+        begin="16.8s" dur="1.5s" values="1.6; 1" fill="freeze" additive="sum" />
+    </g>
+
+    <!-- TESTO DATI CHE APPARE SUL MODULO 2 (inizialmente nascosto) - 160% -->
+    <g id="modulo-data-2" transform="translate(300 250) scale(1.6)" opacity="0">
+      <g transform="scale(3 2.4) translate(-12 -12)">
+        <!-- Testo nei due riquadri in alto -->
+        <text x="6.5" y="10" font-size="1.5" font-family="monospace" 
+          fill="#d1d5db" font-weight="600">N.42</text>
+        <text x="12" y="10" font-size="1.5" font-family="monospace" 
+          fill="#d1d5db" font-weight="600">09/26</text>
+        
+        <!-- Testo nel riquadro grande centrale -->
+        <text x="7" y="14.5" font-size="1.5" font-family="monospace" 
+          fill="#d1d5db" font-weight="600">Servizio IT</text>
+        
+        <!-- Testo nei quattro riquadri in griglia -->
+        <text x="6.5" y="18.5" font-size="1.3" font-family="monospace" 
+          fill="#d1d5db" font-weight="600">€150</text>
+        <text x="12.5" y="18.5" font-size="1.3" font-family="monospace" 
+          fill="#d1d5db" font-weight="600">IVA 22%</text>
+        <text x="6.5" y="21.5" font-size="1.3" font-family="monospace" 
+          fill="#82c7ff" font-weight="600">TOT</text>
+        <text x="12.5" y="21.5" font-size="1.3" font-family="monospace" 
+          fill="#82c7ff" font-weight="600">€183</text>
+      </g>
+    </g>
+
+    <!-- Traslazione e scala per modulo-data-2 -->
+    <!-- Mantieni scala 160% mentre sale dal basso -->
+    <animateTransform xlink:href="#modulo-data-2" attributeName="transform" type="translate"
+      begin="12.3s" dur="1s" values="300 550; 300 250" fill="freeze" additive="replace" />
+    <animateTransform xlink:href="#modulo-data-2" attributeName="transform" type="scale"
+      begin="12.3s" dur="0.01s" values="1.6; 1.6" fill="freeze" additive="sum" />
+    <!-- Salita finale con rimpicciolimento -->
+    <animateTransform xlink:href="#modulo-data-2" attributeName="transform" type="translate"
+      begin="16.8s" dur="1.5s" values="300 250; 300 -100" fill="freeze" additive="replace" />
+    <animateTransform xlink:href="#modulo-data-2" attributeName="transform" type="scale"
+      begin="16.8s" dur="1.5s" values="1.6; 1" fill="freeze" additive="sum" />
+
+    <!-- ICONA LISTA CODICI 2 (q4-2) che entra dal DB -->
+    <g id="q4-2" transform="translate(500 80) scale(1)" opacity="0">
+      <g transform="scale(0.75) translate(-48 -48)">
+        <!-- Rettangolo contenitore -->
+        <rect x="8" y="12" width="80" height="72" rx="6" ry="6"
+              fill="none" stroke="#d1d5db" stroke-width="3" 
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Riga 1 -->
+        <circle cx="20" cy="28" r="3" fill="#d1d5db"/>
+        <text x="32" y="32" font-size="14" font-family="monospace" 
+              fill="#d1d5db">N.42</text>
+        <!-- Riga 2 -->
+        <circle cx="20" cy="44" r="3" fill="#d1d5db"/>
+        <text x="32" y="48" font-size="14" font-family="monospace" 
+              fill="#d1d5db">€150</text>
+        <!-- Riga 3 -->
+        <circle cx="20" cy="60" r="3" fill="#d1d5db"/>
+        <text x="32" y="64" font-size="14" font-family="monospace" 
+              fill="#d1d5db">IT</text>
+      </g>
+      <!-- Appare dopo che la fattura arriva al centro (13.3s) -->
+      <animate attributeName="opacity" begin="13.8s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <!-- Scende dal DB verso il modulo al centro (curva) -->
+      <animateMotion begin="13.8s" dur="1.5s" fill="freeze" 
+        path="M 0 0 Q -100 100 -200 170" 
+        calcMode="spline" keySplines="0.4 0 0.2 1" />
+      <!-- Si ingrandisce mentre scende (da 100% a 160%) -->
+      <animateTransform attributeName="transform" type="scale"
+        begin="13.8s" dur="1.5s" values="1; 1.6" fill="freeze" additive="sum" 
+        calcMode="spline" keySplines="0.4 0 0.2 1" />
+      <!-- Si comprime mentre si fonde nel modulo (15.3s) -->
+      <animateTransform attributeName="transform" type="scale"
+        begin="15.3s" dur="0.3s" values="1.6; 0" fill="freeze" additive="sum" />
+      <!-- Scompare dopo la collisione -->
+      <animate attributeName="opacity" begin="15.6s" dur="0.1s" from="1" to="0" fill="freeze" />
+    </g>
+
+    <!-- Animazione dei dati che appaiono sul modulo 2 dopo la collisione -->
+    <animate xlink:href="#modulo-data-2" attributeName="opacity" 
+      begin="15.6s" dur="0.3s" from="0" to="1" fill="freeze" />
+
+    <!-- Effetto "flash" sul modulo 2 durante la collisione -->
+    <g id="flash-effect-2" transform="translate(300 250) scale(1.6)" opacity="0">
+      <circle cx="0" cy="0" r="60" fill="none" stroke="#82c7ff" stroke-width="3"/>
+      <animate attributeName="opacity" begin="15.3s" dur="0.15s" from="0" to="0.8" fill="freeze" />
+      <animate attributeName="opacity" begin="15.45s" dur="0.3s" from="0.8" to="0" fill="freeze" />
+      <animateTransform attributeName="transform" type="scale"
+        begin="15.3s" dur="0.45s" values="0.8; 2.4" fill="freeze" additive="sum" />
+    </g>
+
+    <!-- ==================== QUARTO: CONTRATTO ==================== -->
+
+    <!-- DOCUMENTO CONTRATTO AL CENTRO - 160% -->
+    <g id="contratto-file" transform="translate(300 550) scale(1.6)" opacity="0">
+      <g transform="scale(3 2.4) translate(-12 -12)">
+        <!-- Corpo del file -->
+        <path d="M5 2h9l5 5v18H5V2z" 
+          fill="none" stroke="#d1d5db" stroke-width="0.8" stroke-linejoin="miter"/>
+        <!-- Angolo piegato -->
+        <path d="M14 2v5h5" fill="none" stroke="#d1d5db" stroke-width="0.8" stroke-linejoin="round"/>
+        
+        <!-- LAYOUT CONTRATTO -->
+        <!-- Titolo in alto -->
+        <rect x="8" y="7" width="8" height="2" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        
+        <!-- Linee paragrafo -->
+        <line x1="6" y1="12" x2="17" y2="12" stroke="#d1d5db" stroke-width="0.2" opacity="0.5"/>
+        <line x1="6" y1="14" x2="17" y2="14" stroke="#d1d5db" stroke-width="0.2" opacity="0.5"/>
+        <line x1="6" y1="16" x2="16" y2="16" stroke="#d1d5db" stroke-width="0.2" opacity="0.5"/>
+        
+        <!-- Firma in basso -->
+        <rect x="10" y="19" width="7" height="3" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <line x1="11" y1="21" x2="16" y2="21" stroke="#d1d5db" stroke-width="0.2" opacity="0.5"/>
+      </g>
+      <text x="0" y="43" font-size="10" font-family="Inter, sans-serif" 
+        fill="#d1d5db" text-anchor="middle" font-weight="500">contratto.pdf</text>
+      <!-- Appare dal basso dopo che la fattura esce (18.3s) -->
+      <animate attributeName="opacity" begin="18.3s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <animateTransform attributeName="transform" type="translate"
+        begin="18.3s" dur="1s" values="300 550; 300 250" fill="freeze" additive="replace" />
+      <animateTransform attributeName="transform" type="scale"
+        begin="18.3s" dur="0.01s" values="1.6; 1.6" fill="freeze" additive="sum" />
+      <!-- Esce verso l'alto (24.1s) -->
+      <animateTransform attributeName="transform" type="translate"
+        begin="24.1s" dur="1.5s" values="300 250; 300 -100" fill="freeze" additive="replace" />
+      <animateTransform attributeName="transform" type="scale"
+        begin="24.1s" dur="1.5s" values="1.6; 1" fill="freeze" additive="sum" />
+    </g>
+
+    <!-- TESTO DATI CONTRATTO -->
+    <g id="contratto-data" transform="translate(300 250) scale(1.6)" opacity="0">
+      <g transform="scale(3 2.4) translate(-12 -12)">
+        <!-- Titolo -->
+        <text x="12" y="8.5" font-size="1.5" font-family="monospace" 
+          fill="#d1d5db" text-anchor="middle" font-weight="600">CONTRATTO</text>
+        <!-- Testo paragrafi -->
+        <text x="6.5" y="11.5" font-size="1" font-family="monospace" 
+          fill="#d1d5db" font-weight="400">Art. 1 - Oggetto</text>
+        <text x="6.5" y="13.5" font-size="1" font-family="monospace" 
+          fill="#d1d5db" font-weight="400">Art. 2 - Durata</text>
+        <text x="6.5" y="15.5" font-size="1" font-family="monospace" 
+          fill="#d1d5db" font-weight="400">Art. 3 - Prezzo</text>
+        <!-- Firma -->
+        <text x="11" y="20.5" font-size="1.3" font-family="cursive" 
+          fill="#82c7ff" font-weight="600">M. Rossi</text>
+      </g>
+    </g>
+
+    <!-- Animazioni dati contratto -->
+    <animateTransform xlink:href="#contratto-data" attributeName="transform" type="translate"
+      begin="18.3s" dur="1s" values="300 550; 300 250" fill="freeze" additive="replace" />
+    <animateTransform xlink:href="#contratto-data" attributeName="transform" type="scale"
+      begin="18.3s" dur="0.01s" values="1.6; 1.6" fill="freeze" additive="sum" />
+    <animateTransform xlink:href="#contratto-data" attributeName="transform" type="translate"
+      begin="24.1s" dur="1.5s" values="300 250; 300 -100" fill="freeze" additive="replace" />
+    <animateTransform xlink:href="#contratto-data" attributeName="transform" type="scale"
+      begin="24.1s" dur="1.5s" values="1.6; 1" fill="freeze" additive="sum" />
+
+    <!-- Q4 per contratto (dall'alto) -->
+    <g id="q4-contratto" transform="translate(300 -100) scale(1)" opacity="0">
+      <g transform="scale(0.75) translate(-48 -48)">
+        <rect x="8" y="12" width="80" height="72" rx="6" ry="6"
+              fill="none" stroke="#d1d5db" stroke-width="3" 
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="20" cy="28" r="3" fill="#d1d5db"/>
+        <text x="32" y="32" font-size="14" font-family="monospace" fill="#d1d5db">Art.1</text>
+        <circle cx="20" cy="44" r="3" fill="#d1d5db"/>
+        <text x="32" y="48" font-size="14" font-family="monospace" fill="#d1d5db">Art.2</text>
+        <circle cx="20" cy="60" r="3" fill="#d1d5db"/>
+        <text x="32" y="64" font-size="14" font-family="monospace" fill="#d1d5db">Firma</text>
+      </g>
+      <!-- Appare a 21s (dopo che contratto è al centro) -->
+      <animate attributeName="opacity" begin="21s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <animateTransform attributeName="transform" type="translate"
+        begin="21s" dur="1.5s" values="300 -100; 300 250" fill="freeze" additive="replace" 
+        calcMode="spline" keySplines="0.4 0 0.2 1" />
+      <animateTransform attributeName="transform" type="scale"
+        begin="21s" dur="1.5s" values="1; 1.6" fill="freeze" additive="sum" 
+        calcMode="spline" keySplines="0.4 0 0.2 1" />
+      <animateTransform attributeName="transform" type="scale"
+        begin="22.5s" dur="0.3s" values="1.6; 0" fill="freeze" additive="sum" />
+      <animate attributeName="opacity" begin="22.8s" dur="0.1s" from="1" to="0" fill="freeze" />
+    </g>
+
+    <!-- Dati appaiono sul contratto -->
+    <animate xlink:href="#contratto-data" attributeName="opacity" 
+      begin="22.8s" dur="0.3s" from="0" to="1" fill="freeze" />
+
+    <!-- Flash contratto -->
+    <g id="flash-effect-3" transform="translate(300 250) scale(1.6)" opacity="0">
+      <circle cx="0" cy="0" r="60" fill="none" stroke="#82c7ff" stroke-width="3"/>
+      <animate attributeName="opacity" begin="22.5s" dur="0.15s" from="0" to="0.8" fill="freeze" />
+      <animate attributeName="opacity" begin="22.65s" dur="0.3s" from="0.8" to="0" fill="freeze" />
+      <animateTransform attributeName="transform" type="scale"
+        begin="22.5s" dur="0.45s" values="0.8; 2.4" fill="freeze" additive="sum" />
+    </g>
+
+    <!-- ==================== RESET: MODULO VUOTO TORNA ==================== -->
+
+    <!-- Nuovo modulo vuoto che entra dal basso per il loop -->
+    <g id="modulo-reset" transform="translate(300 550) scale(1.6)" opacity="0">
+      <g transform="scale(3 2.4) translate(-12 -12)">
+        <path d="M5 2h9l5 5v18H5V2z" 
+          fill="none" stroke="#d1d5db" stroke-width="0.8" stroke-linejoin="miter"/>
+        <path d="M14 2v5h5" fill="none" stroke="#d1d5db" stroke-width="0.8" stroke-linejoin="round"/>
+        <!-- Stessi riquadri del modulo iniziale -->
+        <rect x="6" y="8" width="12" height="3" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <rect x="6" y="12" width="5" height="2.5" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <rect x="12" y="12" width="6" height="2.5" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <rect x="6" y="16" width="12" height="2.5" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <rect x="6" y="20" width="3" height="2" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <rect x="10" y="20" width="3" height="2" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+        <rect x="14" y="20" width="4" height="2" fill="none" stroke="#d1d5db" stroke-width="0.3" opacity="0.6"/>
+      </g>
+      <text x="0" y="43" font-size="10" font-family="Inter, sans-serif" 
+        fill="#d1d5db" text-anchor="middle" font-weight="500">modulo.pdf</text>
+      <!-- Appare quando il contratto sta uscendo (25.6s) e arriva al centro a 26.6s -->
+      <animate attributeName="opacity" begin="25.6s" dur="0.2s" from="0" to="1" fill="freeze" />
+      <animateTransform attributeName="transform" type="translate"
+        begin="25.6s" dur="1s" values="300 550; 300 250" fill="freeze" additive="replace" />
+      <animateTransform attributeName="transform" type="scale"
+        begin="25.6s" dur="0.01s" values="1.6; 1.6" fill="freeze" additive="sum" />
+      <!-- Rimane fermo al centro fino a 27.1s (fine loop) -->
+    </g>
+
+  </g>
+
+</svg>
